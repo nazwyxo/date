@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeynep 💗 Enes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Trebuchet MS',sans-serif;color:#7a3b5a;text-align:center;min-height:100vh;padding:20px 14px 90px;
+ background:linear-gradient(160deg,#ffd6e7,#fff0f6 45%,#d4f5e6);background-attachment:fixed;overflow-x:hidden}
+.screen{display:none;max-width:430px;margin:auto}
+.screen.on{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(15px)}}
+.card{background:#ffffffdd;border:3px dashed #ff9ec4;border-radius:28px;padding:22px 16px;margin-top:12px;box-shadow:0 8px 25px #ff9ec455}
+h1,h2{color:#e8548c;margin-bottom:10px}
+p{margin:10px 0;line-height:1.5}
+button,input{font:inherit;border-radius:20px;border:2px solid #ff9ec4;padding:12px 16px;margin:5px;color:#7a3b5a}
+button{background:#ffc2da;cursor:pointer;font-weight:bold}
+button.mint{background:#bff0da;border-color:#7fd8b4}
+input{width:90%;text-align:center;background:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.menu button{padding:18px 6px}
+.big{font-size:1.2rem;min-height:70px}
+#wheel{width:250px;height:250px;border-radius:50%;border:8px solid #fff;margin:auto;transition:transform 4s cubic-bezier(.15,.8,.2,1);
+ background:conic-gradient(#ffc2da 0 60deg,#bff0da 0 120deg,#ffe3ee 0 180deg,#ffc2da 0 240deg,#bff0da 0 300deg,#ffe3ee 0);position:relative}
+#wheel span{position:absolute;left:50%;top:50%;font-size:30px}
+.xox{display:grid;grid-template-columns:repeat(3,80px);gap:6px;justify-content:center}
+.xox button{height:80px;font-size:34px;margin:0;padding:0;background:#fff}
+#area{height:360px;position:relative;overflow:hidden;background:#fff5f9;border-radius:20px;touch-action:none}
+.drop{position:absolute;font-size:36px;cursor:pointer;user-select:none}
+.scratch{position:relative;width:260px;height:100px;margin:10px auto;border-radius:18px;overflow:hidden;background:#d4f5e6;display:flex;align-items:center;justify-content:center;font-weight:bold;padding:8px;user-select:none}
+.scratch canvas{position:absolute;inset:0;touch-action:none}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:-1;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+img{max-width:100%;border-radius:22px;border:5px solid #ffc2da}
+#music{position:fixed;right:12px;bottom:12px;display:none}
+#player{position:fixed;left:-9999px}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="lock">
+ <div class="card">
+  <h1>🔐 Gizli Bahçe 🌸</h1>
+  <p>Tanışma tarihimiz neydi? 💗</p>
+  <input id="pass" inputmode="numeric" placeholder="GG.AA.YYYY">
+  <button onclick="unlock()">Aç 💌</button>
+  <p id="err"></p>
+ </div>
+</section>
+
+<section class="screen" id="home">
+ <div class="card">
+  <h1>Zeynep 💗 Enes</h1>
+  <p>İlk date oyun bahçemize hoş geldin 🌷<br>Parola: <b>dedem döner</b> 🥙</p>
+  <div class="menu">
+   <button onclick="show('quiz');quizStart()">💭 Beni Tanı</button>
+   <button class="mint" onclick="show('tod')">🎲 Doğruluk / Cesaret</button>
+   <button class="mint" onclick="show('who');whoStart()">👀 Hangimiz?</button>
+   <button onclick="show('spin')">🎡 Aşk Çarkı</button>
+   <button onclick="show('xoxs');xoxReset()">❤️ XOX 💋</button>
+   <button class="mint" onclick="show('catch')">💘 Kalp Yakala</button>
+   <button class="mint" onclick="show('coupon')">🎟️ Kazı Kazan</button>
+   <button onclick="show('date')">🌷 Date Seçici</button>
+  </div>
+  <button onclick="show('final')">💌 Sürprizim</button>
+ </div>
+</section>
+
+<section class="screen" id="quiz"><div class="card">
+ <h2>💭 Beni Tanı</h2><p id="qinfo"></p><p class="big" id="qq"></p>
+ <input id="qa" autocomplete="off"><div id="qbtn"></div>
+</div></section>
+
+<section class="screen" id="tod"><div class="card">
+ <h2>🎲 Doğruluk mu Cesaret mi?</h2>
+ <p class="big" id="todt">Sırayla seçin 💗</p>
+ <button onclick="todt.textContent=pick(truths)">Doğruluk 💬</button>
+ <button class="mint" onclick="todt.textContent=pick(dares)">Cesaret 🔥</button>
+</div></section>
+
+<section class="screen" id="who"><div class="card">
+ <h2>👀 Hangimiz daha çok...?</h2><p class="big" id="whoq"></p><p id="whoi"></p>
+ <button onclick="vote('Zeynep')">Zeynep 🎀</button>
+ <button class="mint" onclick="vote('Enes')">Enes 🍀</button><br>
+ <button onclick="whoStart()">Sonraki ➡️</button>
+</div></section>
+
+<section class="screen" id="spin"><div class="card">
+ <h2>🎡 Aşk Çarkı</h2><p>▼</p>
+ <div id="wheel"></div>
+ <p class="big" id="prize"></p>
+ <button onclick="spinWheel()">Çevir 💗</button>
+</div></section>
+
+<section class="screen" id="xoxs"><div class="card">
+ <h2>❤️ XOX 💋</h2><p id="turn"></p><div class="xox" id="board"></div>
+ <button onclick="xoxReset()">Yeniden 🔄</button>
+</div></section>
+
+<section class="screen" id="catch"><div class="card">
+ <h2>💘 Kalp Yakala</h2><p>20 saniye! 💗 +1, 🥙 +3, 💔 -2</p>
+ <p>Skor: <b id="score">0</b> | Süre: <b id="time">20</b></p>
+ <div id="area"></div>
+ <button onclick="startCatch()">Başla 🚀</button>
+</div></section>
+
+<section class="screen" id="coupon"><div class="card">
+ <h2>🎟️ Kazı Kazan</h2><p>Parmağınla kazı ✨</p><div id="coupons"></div>
+</div></section>
+
+<section class="screen" id="date"><div class="card">
+ <h2>🌷 Sıradaki Date</h2><p class="big" id="datet">Kader karar versin ✨</p>
+ <button onclick="datet.textContent=pick(dates)">Seç 🎀</button>
+</div></section>
+
+<section class="screen" id="final"><div class="card">
+ <h2>💌 Sana Bir Notum Var</h2>
+ <img src="kediler.jpg" alt="İki yavru kedi">
+ <h2>enes bey çoookk tatlısınızzz🌷💗💋</h2>
+</div></section>
+
+<button id="home-btn" class="mint" style="display:none" onclick="show('home')">🏠 Menü</button>
+<button id="music" onclick="toggleMusic()">🎵</button>
+<div id="player"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const $=id=>document.getElementById(id);
+const last={};
+function pick(a){let x;do{x=a[Math.random()*a.length|0]}while(a.length>1&&x===last[a[0]]);return last[a[0]]=x}
+
+function show(id){
+ clearGame();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+ $('home-btn').style.display=(id==='home'||id==='lock')?'none':'inline-block';
+ if(id==='coupon')makeCoupons();
+ scrollTo(0,0);
+}
+
+/* Şifre */
+function unlock(){
+ if($('pass').value.replace(/\D/g,'')==='15122026'){
+  show('home');$('music').style.display='block';
+  if(ready){yt.setVolume(20);yt.playVideo()}
+ }else $('err').textContent='Olmadı 🥺 dedem döner bile bildi!';
+}
+
+/* Müzik */
+let yt,ready=false;
+function onYouTubeIframeAPIReady(){
+ yt=new YT.Player('player',{width:200,height:200,videoId:'8Q8l7bkC45Q',
+  playerVars:{loop:1,playlist:'8Q8l7bkC45Q',playsinline:1},
+  events:{onReady:()=>{ready=true;yt.setVolume(20)},
+  onStateChange:e=>$('music').textContent=e.data===1?'🔊':'🎵'}});
+}
+function toggleMusic(){if(!ready)return;yt.getPlayerState()===1?yt.pauseVideo():(yt.setVolume(20),yt.playVideo())}
+
+/* Quiz */
+const questions=["En sevdiğin yemek ne?","En sevdiğin renk?","Sürekli dinlediğin şarkı?","Çay mı kahve mi?","Hayalindeki tatil yeri?","En sevdiğin film ya da dizi?","Seni en çok ne güldürür?","Çocukken ne olmak isterdin?","Kedi mi köpek mi?","Bende ilk dikkatini çeken şey?"];
+let qi,qs,real;
+function quizStart(){qi=0;qs={Zeynep:0,Enes:0};ask()}
+const owner=()=>qi%2?'Enes':'Zeynep', guesser=()=>qi%2?'Zeynep':'Enes';
+function buttons(list){$('qbtn').innerHTML='';list.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('qbtn').appendChild(b)})}
+function ask(){
+ $('qa').style.display='inline';$('qa').type='password';$('qa').value='';
+ $('qinfo').textContent=`${qi+1}/10 · ${owner()} gizlice cevaplasın 🤫`;
+ $('qq').textContent=questions[qi];
+ buttons([['Kaydet 💗',()=>{
+  real=$('qa').value.trim();if(!real)return;
+  $('qa').value='';$('qa').type='text';
+  $('qinfo').textContent=`Telefonu ver! ${guesser()} tahmin etsin 👀`;
+  buttons([['Tahmin Et ✨',reveal]]);
+ }]]);
+}
+function reveal(){
+ const g=$('qa').value.trim();if(!g)return;
+ $('qa').style.display='none';
+ $('qinfo').textContent=`Tahmin: ${g} · Gerçek: ${real}`;
+ buttons([['Bildi ✅',()=>next(true)],['Bilemedi ❌',()=>next(false)]]);
+}
+function next(ok){
+ if(ok)qs[guesser()]++;
+ if(++qi<questions.length)return ask();
+ $('qa').style.display='none';$('qinfo').textContent='Bitti! 🎉';
+ $('qq').textContent=`Zeynep: ${qs.Zeynep} 🎀 Enes: ${qs.Enes} 🍀`;
+ buttons([['Tekrar 🔄',quizStart]]);
+}
+
+/* İçerikler */
+const truths=["İlk mesajlaştığımızda ne düşündün?","Bugün buluşmadan önce heyecanlandın mı?","En utandığın anın?","Bende en tatlı bulduğun şey?","İdeal date'in nasıl olur?","Kimsenin bilmediği komik bir huyun?","Seni en hızlı ne mutlu eder?"];
+const dares=["Ciddi bir sesle 3 kez 'dedem döner' de 🥙","Karşındakine içten bir iltifat et 🌷","10 saniye gülmeden göz göze bakın 👀","En sevdiğin şarkıdan bir parça söyle 🎤","Bir kedi taklidi yap 🐱","Birlikte komik bir selfie çekin 📸","Peçeteye karşındakini çiz 🎨"];
+const dates=["Sahilde yürüyüş ve dondurma 🍦","Döner date'i (dedem onaylı) 🥙","Kedi kafe 🐱","Piknik ve çiçekler 🌷","Sinema gecesi 🍿","Seramik boyama 🎨","Lunapark 🎡","Kitapçı gezip birbirine kitap seçmek 📚"];
+const whos=["daha utangaç?","daha çok güler?","daha geç cevap yazar?","daha çok yemek yer?","daha kıskanç?","daha romantik?","daha inatçı?","önce mesaj atar?","daha uykucu?","daha tatlı?"];
+
+/* Hangimiz */
+let votes=[];
+function whoStart(){votes=[];$('whoq').textContent='Hangimiz '+pick(whos);$('whoi').textContent='Önce Zeynep, ekranı saklayarak seçsin 🤫'}
+function vote(n){
+ if(votes.length>1)return;
+ votes.push(n);
+ $('whoi').textContent=votes.length<2?'Şimdi Enes seçsin 👀':
+  `Zeynep: ${votes[0]} · Enes: ${votes[1]} → ${votes[0]===votes[1]?'Aynı düşündünüz 💞':'Tartışma zamanı 😆'}`;
+}
+
+/* Çark */
+const prizes=[['🤗','Sarılma hakkı'],['☕','Kahveler karşındakinden'],['🌷','3 iltifat et'],['🥙','Dedem döner ısmarlasın'],['📸','Birlikte fotoğraf'],['🎤','Şarkı söyle']];
+prizes.forEach(([e],i)=>{const s=document.createElement('span');s.textContent=e;
+ s.style.transform=`translate(-50%,-50%) rotate(${i*60+30}deg) translateY(-82px)`;$('wheel').appendChild(s)});
+let angle=0,spinning=false;
+function spinWheel(){
+ if(spinning)return;spinning=true;$('prize').textContent='...';
+ const i=Math.random()*6|0;
+ angle+=1800+((360-(i*60+30))-angle%360+360)%360;
+ $('wheel').style.transform=`rotate(${angle}deg)`;
+ setTimeout(()=>{$('prize').textContent=prizes[i].join(' ');spinning=false},4100);
+}
+
+/* XOX */
+let cells,p,over;
+function xoxReset(){
+ cells=Array(9).fill('');p='❤️';over=false;$('turn').textContent='Zeynep ❤️ · Enes 💋 — Sıra: ❤️';
+ $('board').innerHTML='';
+ cells.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{
+  if(cells[i]||over)return;cells[i]=b.textContent=p;
+  const win=['012','345','678','036','147','258','048','246'].some(l=>[...l].every(k=>cells[k]===p));
+  if(win){over=true;$('turn').textContent=(p==='❤️'?'Zeynep':'Enes')+' kazandı! 🎉'}
+  else if(cells.every(Boolean)){over=true;$('turn').textContent='Berabere, ikiniz de kazandınız 💞'}
+  else{p=p==='❤️'?'💋':'❤️';$('turn').textContent='Sıra: '+p}
+ };$('board').appendChild(b)});
+}
+
+/* Kalp yakalama */
+let timers=[];
+function clearGame(){timers.forEach(clearInterval);timers=[];$('area').innerHTML=''}
+function startCatch(){
+ clearGame();let score=0,time=20;$('score').textContent=0;$('time').textContent=20;
+ timers.push(setInterval(()=>{
+  const d=document.createElement('div'),r=Math.random();
+  d.className='drop';d.textContent=r<.1?'🥙':r<.3?'💔':'💗';
+  d.style.left=Math.random()*85+'%';let y=-40;d.style.top=y+'px';
+  const fall=setInterval(()=>{y+=4;d.style.top=y+'px';if(y>360){d.remove();clearInterval(fall)}},25);
+  timers.push(fall);
+  d.onpointerdown=()=>{score+={'🥙':3,'💔':-2,'💗':1}[d.textContent];$('score').textContent=score;d.remove();clearInterval(fall)};
+  $('area').appendChild(d);
+ },550));
+ timers.push(setInterval(()=>{
+  $('time').textContent=--time;
+  if(!time){clearGame();$('area').innerHTML=`<h2 style="padding-top:140px">Skorun: ${score} 💘</h2>`}
+ },1000));
+}
+
+/* Kazı kazan */
+let made=false;
+function makeCoupons(){
+ if(made)return;made=true;
+ ["1 sıcacık sarılma 🤗","1 kahve ısmarlama ☕","1 döner date'i 🥙","Tatlıyı sen seç 🍰","İkinci date garantisi 💗"].forEach(text=>{
+  const box=document.createElement('div');box.className='scratch';box.textContent=text;
+  const c=document.createElement('canvas');c.width=260;c.height=100;box.appendChild(c);$('coupons').appendChild(box);
+  const x=c.getContext('2d');x.fillStyle='#ff9ec4';x.fillRect(0,0,260,100);
+  x.fillStyle='#fff';x.font='20px sans-serif';x.textAlign='center';x.fillText('💗 Kazı beni 💗',130,57);
+  x.globalCompositeOperation='destination-out';
+  const rub=e=>{const r=c.getBoundingClientRect();x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,18,0,7);x.fill()};
+  c.onpointerdown=rub;c.onpointermove=e=>{if(e.buttons)rub(e)};
+ });
+}
+
+/* Yağan kalp ve çiçekler */
+setInterval(()=>{
+ const s=document.createElement('span');s.className='fall';s.textContent=pick(['💗','🌸','💕','🌷','🩷']);
+ s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*18+'px';
+ s.style.animationDuration=5+Math.random()*5+'s';document.body.appendChild(s);
+ setTimeout(()=>s.remove(),10000);
+},450);
+</script>
+</body>
+</html>
